@@ -1,0 +1,98 @@
+/* 05 · UX 전략 선택 */
+.tasks[hidden],#guide[hidden] {display:none}
+.revisit-guide {background:#5946eb; color:white; border-radius:.75em; padding:.75em 1em; width:100%; margin-top:.5em}
+.guiding .page {
+  background-color:#f6f5ff;
+  background-image:url(../assets/grid.png),linear-gradient(to right,transparent 59.375%,#e9e7ff 59.375%);
+  background-size:100% auto,100% 100%; padding-bottom:2.5dvh;
+}
+#guide {
+  --copy-size:1.8em; --label-size:1.8em;
+  font-size:min(.52083333vw,.96dvh); color:#444; text-align:left;
+  flex:1; min-height:0; margin:0 auto; width:min(100%,180em);
+  display:grid; grid-template-columns:56.7% 35.6%; justify-content:space-between;
+  grid-template-rows:minmax(0,1fr) auto; row-gap:3.5dvh; padding-top:5dvh;
+}
+.guide-work,.guide-result {display:flex; flex-direction:column; min-height:0}
+.guide-work {justify-content:space-between; padding-bottom:1em}
+#guide h1 {font-size:3.8em; margin:0 0 0 .25em; font-weight:500; outline:none}
+#guide h1 span {background:linear-gradient(transparent 55%,#c7bfff 55% 94%,transparent 94%)}
+.strategy-board {
+  display:grid; grid-template-columns:43.5% 6.5% 50%; align-items:center;
+  background:#e9e7ff; border-radius:2em; padding:2.6em; height:min(57.4em,79%);
+}
+.task-copy {height:100%; min-height:0}
+#guide .brief {
+  position:relative; inset:auto; margin:0; width:100%; height:100%; animation:none;
+  box-shadow:0 .5em 3em #5846eb0b;
+}
+#guide .classification {font-size:2.2em; margin-top:1.75em; min-width:6.6em; padding:.1em .65em; font-weight:600}
+#guide #task-title {font-size:3em; margin:.62em 0 0}
+#guide .insights {inset:31% 5% 7%; padding:1em 1.35em; gap:.7em}
+#guide .insights h3 {padding:.14em .8em; font-weight:500}
+#guide .insights ul {margin-top:.45em}
+.connector {justify-self:center; width:2.2em; height:2.2em; transform:rotate(45deg); border:solid #9188ff; border-width:.45em .45em 0 0; border-radius:.3em}
+.strategy-picker {height:84%; display:flex; flex-direction:column; gap:1.5em; min-height:0}
+.strategy-picker h2 {font-size:2.4em; text-align:center; margin:0; background:#7163ff; color:white; padding:.2em; border-radius:.35em; font-weight:600}
+.choices {display:grid; grid-template-rows:repeat(3,1fr); gap:1.65em; flex:1; min-height:0}
+.choices button {
+  background:white; text-align:left; border-radius:.85em; padding:.5em .8em;
+  display:flex; gap:.68em; align-items:center; font-size:2em; color:#787780;
+  transition:box-shadow .18s,color .18s,transform .18s;
+}
+.choices span {
+  display:grid; place-items:center; flex:none; width:1.4em; height:1.4em;
+  font-size:1.14em; color:white; background:#c6c1f9; font-weight:600; border-radius:50%;
+}
+.choices button:hover {box-shadow:0 0 0 .1em #b6acff}
+.choices button[aria-pressed=true] {color:#333; box-shadow:0 .45em 1.6em #6651e326}
+.choices button[aria-pressed=true] span {background:#9188f7}
+.guide-result {gap:1.2em; margin-right:1.7em}
+.download {font-size:2em; display:flex; align-items:center; align-self:flex-end; gap:.8em; color:#716f80}
+.download img {width:2.1em}
+.download:hover {color:#4936ed}
+.sheet {flex:1; min-height:0; display:flex; flex-direction:column; background:white; border-radius:2.4em; padding:4.5em 3.7em 3.3em}
+.sheet h2 {font-size:3.5em; text-align:center; font-weight:600; margin:0 0 .55em; padding-bottom:.8em; border-bottom:.16em solid #eae7ff}
+.sheet dl {margin:0; display:flex; flex-direction:column; justify-content:space-around}
+.context-rows {flex:1.15}
+.strategy-rows {flex:1}
+.sheet dl div {display:grid; grid-template-columns:22% 1fr; align-items:start; column-gap:1.8em; font-size:1.88em}
+.sheet dt {justify-self:start; padding:.25em .83em; border-radius:2em; font-weight:600; background:#9188f2; color:white; white-space:nowrap}
+.sheet dd {margin:.2em 0 0}
+.sheet ul {padding-left:1.1em; margin:0}
+.sheet li::marker {font-size:.72em}
+.guide-actions {grid-column:1/-1; display:flex; justify-content:space-between}
+.guide-actions button {font-size:2em; display:flex; gap:.85em; align-items:center; padding:.73em 1.25em; border-radius:3em; box-shadow:0 0 .6em #4334c820}
+.guide-actions img {width:1.2em}
+.back-to-review {background:#ddd; color:#666}
+.back-to-review img {transform:rotate(180deg);filter:brightness(.45)}
+.next-step {background:#5946eb; color:white}
+.guide-actions button:hover {filter:brightness(.94)}
+@media(min-aspect-ratio: 19/10) {
+  #guide {padding-top:3.2dvh; row-gap:2.6dvh}
+  .sheet {padding-block:3em}
+}
+@media(max-aspect-ratio: 3/2) {
+  #guide {max-height:81em; margin-block:auto; padding-top:3em; row-gap:3em}
+}
+@media(max-aspect-ratio: 11/10), (max-width:900px) {
+  .guiding .page {background-size:900px auto,100% 100%; background-image:url(../assets/grid.png),linear-gradient(#f6f5ff,#e9e7ff)}
+  #guide {display:flex; flex-direction:column; gap:16px; width:100%; max-height:none; padding:16px 2px 0; font-size:clamp(7.5px,1.35vw,10px); overflow-y:auto}
+  .guide-work,.guide-result {flex:none; gap:1.6em; margin:0; padding:0}
+  #guide h1 {font-size:2.6em; margin:0; text-align:center}
+  .strategy-board {display:flex; flex-direction:column; gap:1.5em; padding:1.6em; height:auto}
+  .task-copy,.strategy-picker {width:100%; height:auto}
+  #guide .brief {padding:0 1.6em 3em}
+  #guide .insights {position:static; margin-top:1.5em; gap:1.6em; padding:1.6em}
+  #guide .insights ul,.sheet dl div {font-size:2em}
+  #guide #task-title {font-size:2.65em}
+  .connector {display:none}
+  .choices button {padding:.9em; min-height:48px}
+  .choices button[aria-pressed=true] {outline:2px solid #9188f7}
+  .sheet {padding:2.6em 2em; flex:none; gap:2em}
+  .sheet h2 {font-size:2.6em; margin:0}
+  .sheet dl {gap:2em}
+  .sheet dl div {grid-template-columns:1fr; gap:.4em}
+  .guide-actions {padding:0 4px 6px}
+  .guide-actions button {min-height:44px}
+}

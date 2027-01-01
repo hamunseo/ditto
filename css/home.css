@@ -1,0 +1,133 @@
+@font-face {
+  font-family:Pretendard;
+  src:url("../assets/fonts/Pretendard-Light.otf") format("opentype");
+  font-weight:300;
+  font-display:swap;
+}
+@font-face {
+  font-family:Pretendard;
+  src:url("../assets/fonts/Pretendard-Regular.otf") format("opentype");
+  font-weight:400;
+  font-display:swap;
+}
+@font-face {
+  font-family:Pretendard;
+  src:url("../assets/fonts/Pretendard-Medium.otf") format("opentype");
+  font-weight:500;
+  font-display:swap;
+}
+@font-face {
+  font-family:Pretendard;
+  src:url("../assets/fonts/Pretendard-SemiBold.otf") format("opentype");
+  font-weight:600;
+  font-display:swap;
+}
+* {box-sizing:border-box;letter-spacing:-0.002em}
+body {margin:0;background:#f8f9fa;color:#444;font-family:Pretendard,"Malgun Gothic",sans-serif;word-break:keep-all;line-height:1.4}
+button,a {font:inherit;color:inherit;cursor:pointer;text-decoration:none}
+button {border:0;padding:0;background:none}
+img {display:block;width:100%}
+:focus-visible {outline:3px solid #4634f5;outline-offset:5px}
+/* 배경은 창 전체를 채우고, 본문은 가로·세로 중 더 좁은 쪽에 맞춘다. */
+html,body {height:100%;overflow:hidden}
+.page {
+  --u:min(calc(100vw / 1920),calc(100dvh / 960));
+  /* 02, 03 공통: 높이가 부족할수록 세로 간격부터 줄인다. */
+  --page-inset:min(4.4dvh,calc(48 * var(--u)));
+  --header-gap:6dvh;
+  --title-gap:clamp(1.65dvh,calc(4dvh - 1.25vw),2.1dvh);
+  --section-gap:clamp(4.5dvh,calc(14dvh - 4vw),6dvh);
+  --content-gap:min(48px,5.5dvh);
+  height:100vh;height:100dvh;display:flex;flex-direction:column;
+  padding:var(--page-inset) calc(48 * var(--u));
+  background:url(../assets/grid.png) center top / 100% auto repeat-y,
+    url(../assets/left.png) left 0 top 40.83dvh / 46.615% auto no-repeat,
+    url(../assets/right.png) right 0 top 64.54dvh / 42.76% auto no-repeat;
+}
+header,nav,.account {display:flex;align-items:center}
+header {
+  background:white;flex:none;height:max(min(60px,10dvh),calc(92 * var(--u)));padding:0 calc(32 * var(--u));
+  border-radius:calc(16 * var(--u));box-shadow:0 4px 50px #402fed0d;
+  font-size:max(min(17px,4dvh),calc(24 * var(--u)));font-weight:500;color:#535353;
+}
+.brand {width:max(min(100px,22dvh),calc(140 * var(--u)));margin-right:calc(72 * var(--u))}
+nav {gap:calc(63 * var(--u))}
+header button,nav a {padding-block:min(10px,1.2dvh)}
+header button:hover,nav a:hover {color:#4936ed}
+.account {margin-left:auto;gap:calc(13 * var(--u));font-weight:400}
+.account strong {font-weight:600}
+.account img {width:max(min(22px,6dvh),calc(28 * var(--u)))}
+main {text-align:center;margin-block:var(--header-gap) 0;flex:none}
+.welcome {margin:0;font-size:max(min(20px,4dvh),calc(36 * var(--u)));font-weight:500}
+h1 {margin:var(--title-gap) 0 0;font-size:max(min(25px,5dvh),calc(42 * var(--u)));font-weight:600}
+.cards {display:grid;grid-template-columns:repeat(3,1fr);gap:calc(165 * var(--u));width:calc(1650 * var(--u));margin:var(--section-gap) auto 0}
+.card {
+  display:flex;flex-direction:column;overflow:hidden;min-width:0;background:white;
+  border-radius:calc(20 * var(--u));box-shadow:0 4px 40px #bcb6ff4d;
+  text-align:left;color:#333;transition:transform .2s,box-shadow .2s;
+}
+.art {position:relative;display:block;width:100%;aspect-ratio:4/3}
+.jump {position:absolute;width:14.773%;left:8%;top:60.606%}
+.title,.description {display:block;margin-inline:4.09%}
+.title {margin-top:8.18%;font-size:calc(36 * var(--u));font-weight:600}
+.description {margin-top:.82%;margin-bottom:10.55%;font-size:calc(24 * var(--u));color:#a8a8a8}
+@media(hover:hover) {
+  .card:hover {transform:translateY(-7px);box-shadow:0 12px 42px #8b7ff854}
+}
+.card:active {transform:scale(.985)}
+/* 화면을 축소해도 카드와 팝업의 비율이 유지되도록 공통 기준을 쓴다. */
+:root {--dialog-unit:max(1px,min(calc(100vw / 1920),calc(100dvh / 900)))}
+dialog[aria-labelledby="preview-title"] {
+  font-size:calc(16 * var(--dialog-unit));
+  width:min(26.875em,92vw);max-width:92vw;max-height:92dvh;overflow:auto;
+  padding:min(1.875em,6vw);border:0;border-radius:1.375em;
+  color:#333;box-shadow:0 .625em 3.125em #27204822;
+}
+dialog[aria-labelledby="preview-title"]::backdrop {background:#21195755}
+dialog form {float:right;font-size:1.625em}
+dialog small {color:#5744da}
+dialog h2 {margin:.75em 0;font-weight:600}
+dialog p {margin:.5em 0;padding:1em;border-radius:.75em;background:#f4f3ff}
+dialog.coming-soon {text-align:center}
+.coming-soon small {display:none}
+.coming-soon form {position:absolute;right:.8em;top:.5em;color:#757389}
+.coming-soon h2 {margin:1.1em 0 1.3em;font-size:clamp(18px,5vw,1.5em)}
+.coming-soon #preview-content button {
+  width:100%;padding:.8em;border-radius:.85em;background:#5746ed;color:white;font-weight:600;
+}
+.coming-soon #preview-content button:hover {background:#4936cf}
+@media(max-aspect-ratio: 8/5){
+  .cards {width:94%;gap:3vw}
+  .title {font-size:2.2vw}
+  .description {font-size:1.43vw;margin-bottom:9%}
+}
+/*  세로 화면에서는 그림을 왼쪽으로 옮겨 세 카드가 모두 보이게 한다. */
+@media(max-aspect-ratio: 1/1), (max-width:700px) and (max-aspect-ratio: 7/5){
+  .page {padding:3.5vmin;background-size:900px auto,60% auto,60% auto}
+  header {padding:0 3vw;border-radius:2.6vmin;font-size:min(3.6vw,2.4dvh);height:8dvh}
+  .brand {width:min(22vw,14dvh);margin:0}
+  nav {gap:3vw;margin-left:4vw}
+  .account {gap:1vw}
+  .account img {width:min(5.25vw,3.5dvh)}
+  .page {
+    --header-gap:clamp(3dvh,calc(15dvh - 12vw),10dvh);
+    --title-gap:1.4dvh;
+    --section-gap:2.4dvh;
+    --content-gap:min(48px,4dvh);
+  }
+  .welcome {font-size:min(4.6vw,3dvh)}
+  h1 {font-size:min(5.35vw,4dvh);text-wrap:balance}
+  .cards {width:min(100%,94dvh);grid-template-columns:1fr;gap:3dvh;margin-top:var(--content-gap)}
+  .card {display:grid;grid-template-columns:min(40vw,24dvh) 1fr;grid-template-rows:1fr 1fr;
+    height:min(30vw,18dvh);border-radius:2.5vmin}
+  .art {grid-row:span 2;align-self:center}
+  .title,.description {margin:0 2.6vw}
+  .title {align-self:end;font-size:min(4.5vw,3.3dvh);padding-bottom:.6dvh}
+  .description {align-self:start;font-size:min(3.6vw,2.5dvh);color:#71717b}
+}
+@media(max-width:570px) and (max-aspect-ratio:1/1){
+  header {flex-wrap:wrap;height:12dvh;font-size:min(3.7vw,2.7dvh)}
+  header button,nav a {padding-block:1dvh}
+  nav {order:3;width:100%;margin:0;justify-content:space-around}
+}
+@media(prefers-reduced-motion:reduce){.card {transition:none}.card:hover,.card:active {transform:none}}

@@ -1,0 +1,73 @@
+#generator,.generating .tasks {display:none}
+.generating .page {padding-bottom:0; position:relative; isolation:isolate}
+.generating #generator {
+  display:flex; flex:1; min-height:0; flex-direction:column; margin:0;
+  font-size:min(1vw,2dvh); color:#444;
+}
+.generator-title {
+  display:flex; align-items:center; align-self:center; text-align:left;
+  height:26dvh; flex:none; gap:.4em;
+}
+.generator-title img {width:8.8em; margin-left:-1em}
+.generator-title h1 {font-size:2.19em; margin:.1em 0 0; color:#333}
+.streams {
+  display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:1.1vw;
+  flex:1; min-height:0; margin-inline:calc(2.6vw - 48 * var(--u));
+  font-size:1vw; pointer-events:none;
+}
+.streams > div {
+  min-height:0; mask-image:linear-gradient(transparent,#000 3em);
+  margin-top:-1.5em; padding-top:1.5em;
+}
+.streams > div:nth-child(even) {margin-top:3.2em}
+.review-track {animation:review-flow 97s linear infinite}
+.streams > div:nth-child(2) .review-track {animation-duration:115s}
+.streams > div:nth-child(3) .review-track {animation-duration:89s}
+.streams > div:nth-child(4) .review-track {animation-duration:123s}
+.streams > div:nth-child(5) .review-track {animation-duration:104s}
+@keyframes review-flow {to {transform:translateY(-50%)}}
+.review-batch {display:grid; gap:1.05em; padding-bottom:1.05em}
+.review-batch blockquote {
+  background:white; box-shadow:0 .2em 2em #4330fb1f; border-radius:1.56em;
+  margin:0; padding:1.56em 1.25em;
+}
+.review-batch .review-meta > img {width:2.29em}
+.review-batch .review-meta > span {font-size:.84em; color:#888}
+.review-batch .review-meta span img {opacity:.25}
+.review-batch .review-copy {margin-top:1.7em; font-size:.89em; line-height:1.4}
+#generator::after {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(transparent 25%,#b7b0fe45);
+}
+.generate-button {
+  position:absolute; z-index:1; bottom:8.8dvh; left:50%; transform:translateX(-50%);
+  background:#5746ed; border-radius:4em; box-shadow:0 0 .6em #392da633;
+  padding:.78em 1.15em; color:white; font-size:1.46em; font-weight:500; white-space:nowrap;
+  overflow:hidden; transition:background .2s;
+}
+.generate-button:hover {background:#4936d8}
+.generate-button:disabled {cursor:progress}
+.generate-button:disabled::before {
+  content:""; position:absolute; inset:0; background:#3422b9;
+  transform-origin:left; animation:generate-fill 5s linear forwards;
+}
+.generate-button span {position:relative}
+@keyframes generate-fill {from {transform:scaleX(0)} to {transform:scaleX(1)}}
+#season-title:focus {outline:none}
+@media (max-width:1100px), (max-aspect-ratio:6/5) {
+  .streams {grid-template-columns:repeat(3,minmax(0,1fr)); font-size:1.63vw; gap:2vw; margin:0}
+  .streams > div:nth-child(n+4) {display:none}
+  .generating #generator {font-size:min(1.65vw,2.5dvh)}
+}
+@media (max-width:650px) {
+  .streams {grid-template-columns:repeat(2,minmax(0,1fr)); font-size:2.5vw; gap:3vw}
+  .streams > div:nth-child(n+3) {display:none}
+  .generating #generator {font-size:min(2.8vw,3dvh)}
+  .generator-title {height:21dvh}
+  .generate-button {bottom:6dvh; font-size:1.6em; min-height:44px}
+  .review-batch .review-copy {font-size:max(12px,1em); margin-top:1em}
+  .review-batch .review-meta > span {font-size:max(11px,.93em)}
+}
+@media(prefers-reduced-motion:reduce) {
+  .review-track,.generate-button:disabled::before {animation:none}
+}

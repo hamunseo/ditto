@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>네이버지도 챌린지 | Ditto!</title>
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/tasks.css">
+  <link rel="stylesheet" href="css/reviews.css">
+  <link rel="stylesheet" href="css/guide.css">
+  <link rel="stylesheet" href="css/submission.css">
+  <link rel="stylesheet" href="css/generate.css">
+  <script>if (location.hash === '#generate') document.documentElement.classList.add('generating');</script>
+  <script src="js/home.js" defer></script>
+  <script src="js/catalog.js" defer></script>
+  <script src="js/season.js" defer></script>
+  <script src="js/demo.js" defer></script>
+  <script src="js/samples.js" defer></script>
+  <script src="js/reviews.js" defer></script>
+  <script src="js/tasks.js" defer></script>
+  <script src="js/strategies.js" defer></script>
+  <script src="js/submission.js" defer></script>
+  <script src="js/guide.js" defer></script>
+  <script src="js/generate.js" defer></script>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <a class="brand" href="./index.html"><img src="assets/logo.png" alt="Ditto! 홈"></a>
+      <nav aria-label="주 메뉴">
+        <a href="./index.html">홈</a>
+        <button data-view="community">커뮤니티</button>
+        <button data-view="profile">프로필</button>
+      </nav>
+      <div class="account">
+        <button data-view="profile"><strong>함은서</strong> 님</button>
+        <button data-view="alerts" aria-label="알림"><img src="assets/bell.png" alt=""></button>
+      </div>
+    </header>
+    <main id="generator" aria-labelledby="generator-title">
+      <div class="generator-title">
+        <img src="assets/naver.png" alt="">
+        <div>
+          <div class="season">시즌 01 <time datetime="2026-04-21">2026.04.21 업데이트</time></div>
+          <h1 id="generator-title">네이버지도 챌린지</h1>
+        </div>
+      </div>
+      <div class="streams" aria-hidden="true"></div>
+      <button type="button" class="generate-button"><span aria-live="polite">과제 카드 생성하기</span></button>
+    </main>
+    <main class="tasks">
+      <section class="overview" aria-labelledby="season-title">
+        <img class="app-icon" src="assets/naver.png" alt="">
+        <div class="summary">
+          <div class="season">시즌 01 <time datetime="2026-04-21">2026.04.21 업데이트</time></div>
+          <h1 id="season-title" tabindex="-1">네이버지도 챌린지</h1>
+          <p>실제 사용자 리뷰에서 발견한 UX 문제를 확인하고, 개선하고 싶은 과제를 선택해보세요</p>
+        </div>
+        <div class="metrics">
+          <div>분석 리뷰<strong>500개</strong></div>
+          <div>완료한 과제<strong id="completed"></strong><span class="segments" aria-hidden="true"></span></div>
+        </div>
+      </section>
+      <div class="deck" role="group" aria-label="과제 선택"></div>
+      <p class="notice">업데이트 날짜 기준 리뷰를 바탕으로 만든 과제예요. 현재 앱의 화면이나 기능과 다를 수 있어요.</p>
+    </main>
+    <main id="guide" hidden>
+      <div class="guide-work">
+        <h1 tabindex="-1">챌린지 과제를 확인하고 UX 전략을 선택하여<br><span>디자인 가이드</span>를 생성하세요.</h1>
+        <div class="strategy-board">
+          <div class="task-copy"></div>
+          <span class="connector" aria-hidden="true"></span>
+          <section class="strategy-picker" aria-labelledby="strategy-title">
+            <h2 id="strategy-title">UX 전략</h2>
+            <div class="choices"></div>
+          </section>
+        </div>
+      </div>
+      <div class="guide-result">
+        <button class="download">가이드 다운로드하기<img src="assets/tasks/download.png" alt=""></button>
+        <article class="sheet">
+          <h2>[네이버지도 UX/UI 개선 가이드]</h2>
+          <dl class="context-rows"></dl>
+          <dl class="strategy-rows" aria-live="polite" aria-atomic="true"></dl>
+        </article>
+      </div>
+      <form id="submission" hidden>
+        <div class="field-title">
+          <label for="artwork" tabindex="-1">이미지 업로드</label>
+          <span>과제의 해결 과정을 보여 주는 이미지를 올려 주세요.</span>
+        </div>
+        <div class="upload-box">
+          <input type="file" id="artwork" accept="image/png,image/jpeg,image/webp">
+          <button type="button" class="pick-image" aria-label="이미지 선택 또는 교체">
+            <img src="assets/tasks/upload.png" class="add-art" alt="">
+            <img class="art-preview" hidden alt="선택한 결과물">
+          </button>
+          <button type="button" class="remove-art" hidden aria-label="이미지 삭제">×</button>
+        </div>
+        <div class="field-title">
+          <label for="explanation">과제 설명</label>
+          <span>선택한 전략으로 사용자의 불편을 어떻게 줄였는지 작성해 주세요.</span>
+        </div>
+        <textarea id="explanation" required placeholder="예) 지도에 핀을 표시해 선택한 위치를 바로 확인할 수 있게 했어요."></textarea>
+        <div class="submit-info" role="status"></div>
+      </form>
+      <div class="guide-actions">
+        <button class="back-to-review"><img src="assets/tasks/next.png" alt="">이전으로</button>
+        <button class="next-step">다음으로<img src="assets/tasks/next.png" alt=""></button>
+        <button class="send-work" type="submit" form="submission" hidden>제출하기</button>
+        <button class="edit-work" hidden>수정하기</button>
+      </div>
+    </main>
+  </div>
+  <template id="task">
+    <button class="slot" type="button" aria-haspopup="dialog">
+      <span class="face">
+        <span class="kind"></span>
+        <strong></strong>
+        <img class="illustration" alt="">
+        <span class="action"><span></span><img alt=""></span>
+      </span>
+    </button>
+  </template>
+  <dialog aria-labelledby="preview-title">
+    <form method="dialog"><button aria-label="닫기">×</button></form>
+    <small>화면 미리보기 · 예시 데이터</small>
+    <h2 id="preview-title"></h2>
+    <div id="preview-content"></div>
+  </dialog>
+  <dialog id="evidence" aria-labelledby="task-title" aria-describedby="review-guide">
+    <button class="dismiss" aria-label="과제 목록으로 돌아가기" autofocus><img src="assets/tasks/close.png" alt=""></button>
+    <div class="review-layout">
+      <div class="review-heading">
+        <img src="assets/tasks/guide.png" alt="">
+        <div>
+          <strong>사용자들은 어떤 불편을 겪었을까요?</strong>
+          <div id="review-guide">리뷰 예시를 살펴보고, 과제의 바탕이 된 문제점과 사용자 니즈를 확인해 보세요.</div>
+        </div>
+      </div>
+      <article class="brief">
+        <span class="classification"></span>
+        <h2 id="task-title"></h2>
+        <div class="insights">
+          <section><h3>문제점</h3><ul></ul></section>
+          <section><h3>사용자 니즈</h3><ul></ul></section>
+        </div>
+      </article>
+      <div class="evidence-list" aria-label="과제별 리뷰 예시" role="group"></div>
+      <button class="proceed"><span></span><img src="assets/tasks/next.png" alt=""></button>
+    </div>
+  </dialog>
+  <template id="example">
+    <blockquote>
+      <div class="review-meta">
+        <img src="assets/tasks/quote.png" alt="">
+        <span><img src="assets/tasks/rating.png" alt="별점 "><span></span></span>
+      </div>
+      <div class="review-copy"></div>
+    </blockquote>
+  </template>
+</body>
+</html>

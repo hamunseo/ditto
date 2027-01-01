@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>챌린지 이어하기 | Ditto!</title>
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/challenges.css">
+  <script src="js/home.js" defer></script>
+  <script src="js/catalog.js" defer></script>
+  <script src="js/season.js" defer></script>
+  <script src="js/challenges.js" defer></script>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <a class="brand" href="./index.html"><img src="assets/logo.png" alt="Ditto! 홈"></a>
+      <nav aria-label="주 메뉴">
+        <a href="./index.html">홈</a>
+        <button data-view="community">커뮤니티</button>
+        <button data-view="profile">프로필</button>
+      </nav>
+      <div class="account">
+        <button data-view="profile"><strong>함은서</strong> 님</button>
+        <button data-view="alerts" aria-label="알림"><img src="assets/bell.png" alt=""></button>
+      </div>
+    </header>
+    <main class="challenges">
+      <h1>챌린지 이어하기</h1>
+      <p class="intro">진행 중인 챌린지를 이어가거나 완료한 과제를 다시 살펴보세요.</p>
+      <div class="filters" role="group" aria-label="챌린지 상태">
+        <button data-filter="all" aria-pressed="true">전체</button>
+        <button data-filter="active" aria-pressed="false">진행 중</button>
+        <button data-filter="done" aria-pressed="false">완료</button>
+      </div>
+      <div class="app-list" aria-label="챌린지 목록" role="group" aria-live="polite"></div>
+    </main>
+  </div>
+  <template id="challenge">
+    <a class="card app-card">
+      <span class="cover">
+        <span class="chips"><span class="category"></span><span class="hot">HOT</span></span>
+        <strong><span class="app-name"></span><br>챌린지</strong>
+        <img alt="">
+      </span>
+      <span class="details">
+        <span class="summary"><span class="status"></span><span class="percent"></span></span>
+        <progress max="100" aria-label="챌린지 진행률"></progress>
+        <span class="date"></span>
+      </span>
+    </a>
+  </template>
+  <dialog aria-labelledby="preview-title">
+    <form method="dialog"><button aria-label="닫기">×</button></form>
+    <small>화면 미리보기 · 예시 데이터</small>
+    <h2 id="preview-title"></h2>
+    <div id="preview-content"></div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>홈 | Ditto!</title>
+  <link rel="stylesheet" href="css/home.css">
+  <script src="js/home.js" defer></script>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <a class="brand" href="./index.html"><img src="assets/logo.png" alt="Ditto! 홈"></a>
+      <nav aria-label="주 메뉴">
+        <a href="./index.html" aria-current="page">홈</a>
+        <button data-view="community">커뮤니티</button>
+        <button data-view="profile">프로필</button>
+      </nav>
+      <div class="account">
+        <button data-view="profile"><strong>함은서</strong> 님</button>
+        <button data-view="alerts" aria-label="알림"><img src="assets/bell.png" alt=""></button>
+      </div>
+    </header>
+    <main>
+      <p class="welcome">안녕하세요, 은서 님</p>
+      <h1>오늘은 어떤 챌린지 과제에 도전할까요?</h1>
+      <div class="cards">
+        <a class="card" href="./challenges.html">
+          <span class="art"><img src="assets/resume.png" alt=""><img class="jump" src="assets/jump.png" alt=""></span>
+          <span class="title">챌린지 이어하기</span>
+          <span class="description">진행 중이거나 완료한 챌린지를 확인하세요</span>
+        </a>
+        <a class="card" href="./discover.html">
+          <span class="art"><img src="assets/new.png" alt=""></span>
+          <span class="title">새로운 챌린지 시작하기</span>
+          <span class="description">다양한 앱의 문제들을 탐색하세요</span>
+        </a>
+        <button class="card" data-view="community">
+          <span class="art"><img src="assets/community.png" alt=""></span>
+          <span class="title">커뮤니티 탐색하기</span>
+          <span class="description">다양한 앱의 문제들을 탐색하세요</span>
+        </button>
+      </div>
+    </main>
+  </div>
+  <dialog aria-labelledby="preview-title">
+    <form method="dialog"><button aria-label="닫기">×</button></form>
+    <small>화면 미리보기 · 예시 데이터</small>
+    <h2 id="preview-title"></h2>
+    <div id="preview-content"></div>
+  </dialog>
+</body>
+</html>
